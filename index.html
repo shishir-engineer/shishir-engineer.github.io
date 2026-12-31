@@ -159,17 +159,17 @@
     -webkit-mask-image:radial-gradient(78% 88% at 50% 42%,#000 62%,transparent 98%);
     mask-image:radial-gradient(78% 88% at 50% 42%,#000 62%,transparent 98%);
     opacity:0;will-change:opacity,filter,transform}
-  body.ready .portrait{animation:portraitIn 1.8s ease .15s both}
+  body.ready .portrait{animation:portraitIn 2.6s ease .35s both}
   @keyframes portraitIn{from{opacity:0;filter:blur(18px) drop-shadow(0 24px 50px rgba(0,0,0,.65))}
     to{opacity:1;filter:blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))}}
   .smoke{position:absolute;inset:-22% -12%;z-index:5;pointer-events:none;opacity:0;filter:blur(26px);
     background:
-      radial-gradient(46% 34% at 28% 62%,rgba(220,218,212,.55),transparent 70%),
-      radial-gradient(52% 38% at 72% 48%,rgba(205,203,198,.5),transparent 72%),
-      radial-gradient(60% 42% at 50% 82%,rgba(230,227,220,.6),transparent 74%),
-      radial-gradient(38% 30% at 52% 30%,rgba(190,188,184,.42),transparent 70%);
+      radial-gradient(46% 34% at 28% 62%,rgba(225,223,217,.8),transparent 70%),
+      radial-gradient(52% 38% at 72% 48%,rgba(210,208,203,.75),transparent 72%),
+      radial-gradient(60% 42% at 50% 82%,rgba(235,232,225,.85),transparent 74%),
+      radial-gradient(38% 30% at 52% 30%,rgba(198,196,192,.65),transparent 70%);
     will-change:opacity,transform}
-  body.ready .smoke{animation:smokeClear 2.4s ease 0s both}
+  body.ready .smoke{animation:smokeClear 3.4s ease 0s both}
   @keyframes smokeClear{from{opacity:.92;transform:translateY(4%) scale(1.06)}
     to{opacity:0;transform:translateY(-3%) scale(1)}}
   .hero-role{position:relative;z-index:4;margin-top:174px}
@@ -510,8 +510,9 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
     for(let y=0;y<r.height;y+=gap)for(let x=0;x<r.width;x+=gap){
       if(data[(y*r.width+x)*4+3]>128){
         const o=old[idx++];
-        pts.push({tx:x,ty:y,x:o?o.x:x+(Math.random()-.5)*r.width*.55,y:o?o.y:y+(Math.random()-.5)*r.height*1.6,
-          vx:o?o.vx:0,vy:o?o.vy:0,r:Math.random()*1.5+.6,tw:Math.random()*6.28});
+        const sx=o?o.x:x+(Math.random()-.5)*r.width*.55,sy=o?o.y:y+(Math.random()-.5)*r.height*1.6;
+        pts.push({tx:x,ty:y,sx,sy,x:sx,y:sy,
+          vx:0,vy:0,r:Math.random()*1.5+.6,tw:Math.random()*6.28,d:Math.random()*.35});
       }
     }
   }
@@ -519,9 +520,13 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
   c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
   c.addEventListener('pointerleave',()=>{mouse.x=-999;mouse.y=-999;});
+  const t0=performance.now();
   (function tick(t){
     const r=c.getBoundingClientRect();g.clearRect(0,0,r.width,r.height);
+    const el=(performance.now()-t0)/1000;
     for(const p of pts){
+      const k=Math.min(Math.max((el-p.d)/1.5,0),1),e=1-Math.pow(1-k,3);
+      if(k<1){p.x=p.sx+(p.tx-p.sx)*e;p.y=p.sy+(p.ty-p.sy)*e;p.vx=0;p.vy=0;}
       const dx=p.tx-p.x,dy=p.ty-p.y;
       p.vx+=dx*.035;p.vy+=dy*.035;
       const mdx=p.x-mouse.x,mdy=p.y-mouse.y,md=mdx*mdx+mdy*mdy;
