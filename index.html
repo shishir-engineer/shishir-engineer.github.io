@@ -156,11 +156,12 @@
   .hero-name{position:relative}
   .portrait{position:absolute;left:50%;bottom:-142px;transform:translateX(-50%);height:clamp(260px,38vw,440px);
     width:auto;z-index:3;pointer-events:none;filter:drop-shadow(0 24px 50px rgba(0,0,0,.65));
-    -webkit-mask-image:radial-gradient(78% 88% at 50% 42%,#000 62%,transparent 98%);
-    mask-image:radial-gradient(78% 88% at 50% 42%,#000 62%,transparent 98%);
+    -webkit-mask-image:radial-gradient(64% 84% at 50% 44%,#000 58%,transparent 94%);
+    mask-image:radial-gradient(64% 84% at 50% 44%,#000 58%,transparent 94%);
     opacity:0;will-change:opacity,filter,transform}
-  body.ready .portrait{animation:portraitIn 2.6s ease .35s both}
-  @keyframes portraitIn{from{opacity:0;filter:blur(18px) drop-shadow(0 24px 50px rgba(0,0,0,.65))}
+  body.ready .portrait{animation:portraitIn 1.3s ease 0s both}
+  body.auto-dissolve .portrait,body.auto-dissolve .smoke,body.auto-dissolve #nameFx{transition:opacity 1.6s ease,filter 1.6s ease,transform 1.6s ease}
+  @keyframes portraitIn{from{opacity:.25;filter:blur(14px) drop-shadow(0 24px 50px rgba(0,0,0,.65))}
     to{opacity:1;filter:blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))}}
   .smoke{position:absolute;inset:-22% -12%;z-index:5;pointer-events:none;opacity:0;filter:blur(26px);
     background:
@@ -169,9 +170,14 @@
       radial-gradient(60% 42% at 50% 82%,rgba(235,232,225,.85),transparent 74%),
       radial-gradient(38% 30% at 52% 30%,rgba(198,196,192,.65),transparent 70%);
     will-change:opacity,transform}
-  body.ready .smoke{animation:smokeClear 3.4s ease 0s both}
+  body.ready .smoke{animation:smokeClear 1.9s ease 0s both}
   @keyframes smokeClear{from{opacity:.92;transform:translateY(4%) scale(1.06)}
     to{opacity:0;transform:translateY(-3%) scale(1)}}
+  body.auto-dissolve .portrait,body.auto-dissolve .smoke,body.auto-dissolve #nameFx{transition:opacity 1.6s ease,filter 1.6s ease,transform 1.6s ease}
+  body.ready .portrait{opacity:1}
+  body.auto-dissolve .portrait{animation:none!important;opacity:0!important;filter:blur(16px)!important;transform:translateX(-50%) translateY(-36px) scale(.955)!important}
+  body.auto-dissolve #nameFx{opacity:0!important;filter:blur(12px)!important}
+  body.auto-dissolve .smoke{opacity:.95!important;transform:translateY(-2%) scale(1.08)!important;animation:none!important}
   .hero-role{position:relative;z-index:4;margin-top:174px}
   @media(max-width:640px){.portrait{bottom:-104px}.hero-role{margin-top:130px}}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -230,7 +236,7 @@
     <h1 class="sr-only">Shishir Shukla</h1>
     <div class="hero-name">
       <canvas id="nameFx" aria-label="SHISHIR written in stars"></canvas>
-      <img class="portrait" src="portrait.webp" alt="Shishir Shukla portrait" width="800" height="1000">
+      <img class="portrait" fetchpriority="high" src="portrait.webp" alt="Shishir Shukla portrait" width="800" height="1000">
       <div class="smoke" aria-hidden="true"></div>
     </div>
     <p class="hero-role">B.Tech CSE (AI) Undergraduate | Python Developer &amp; AI Workflow Specialist</p>
@@ -389,8 +395,32 @@ addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top
 const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
 
 // Loader out
-addEventListener('load',()=>setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');},450));
-setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');},2200);
+let autoTimer=null,autoDone=false,autoDissolving=false;
+function scheduleAuto(){
+  if(autoDone||autoTimer||reduced)return;
+  autoTimer=setTimeout(()=>{
+    autoDone=true;autoDissolving=true;
+    const pt=document.querySelector('.portrait'),sm=document.querySelector('.smoke'),nf=document.getElementById('nameFx');
+    pt.style.animation='none';pt.style.opacity=1;pt.style.filter='blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))';
+    sm.style.animation='none';sm.style.opacity=0;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      document.body.classList.add('auto-dissolve');
+      pt.style.opacity=0;pt.style.filter='blur(16px) drop-shadow(0 24px 50px rgba(0,0,0,.65))';
+      pt.style.transform='translateX(-50%) translateY(-36px) scale(.955)';
+      if(nf){nf.style.opacity=0;nf.style.filter='blur(12px)';}
+      sm.style.opacity=.95;sm.style.transform='translateY(-2%) scale(1.08)';
+    }));
+    setTimeout(()=>{
+      const m=document.querySelector('.manifesto');
+      if(m&&scrollY<innerHeight*.4)m.scrollIntoView({behavior:'smooth'});
+    },1700);
+  },4300);
+}
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{
+  if(autoTimer&&!autoDone){clearTimeout(autoTimer);autoTimer=null;autoDone=true;}
+},{passive:true,once:true}));
+addEventListener('load',()=>setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');scheduleAuto();},450));
+setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');scheduleAuto();},2200);
 
 // Hero heading: letter-by-letter entrance like the reference video
 document.querySelectorAll('h1').forEach(h=>{
@@ -449,18 +479,24 @@ addEventListener('scroll',()=>{
   if(ticking)return;ticking=true;
   requestAnimationFrame(()=>{
     const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+    if(y<10&&document.body.classList.contains('auto-dissolve')){
+      document.body.classList.remove('auto-dissolve');autoDissolving=false;
+      portrait.style.opacity=1;portrait.style.filter='blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))';
+      portrait.style.transform='translateX(-50%)';
+      smoke.style.opacity=0;if(nameFx){nameFx.style.opacity=1;nameFx.style.filter='none';}
+    }
     prog.style.width=(max>0?y/max*100:0)+'%';
     if(!reduced){
       nebs.forEach((n,i)=>n.style.transform=`translateY(${y*(0.06+i*0.045)}px)`);
       const p=Math.min(y/(innerHeight*.72),1);
-      if(smokeIntroDone){
+      if(smokeIntroDone&&!autoDissolving){
         smoke.style.opacity=p*.95;
         smoke.style.transform=`translateY(${(1-p)*6-2}%) scale(${1+p*.08})`;
       }
-      portrait.style.animation='none';
+      if(!autoDissolving){portrait.style.animation='none';
       portrait.style.opacity=1-p;
       portrait.style.filter=`blur(${p*14}px) drop-shadow(0 24px 50px rgba(0,0,0,.65))`;
-      portrait.style.transform=`translateX(-50%) translateY(${-p*36}px) scale(${1-p*.045})`;
+      portrait.style.transform=`translateX(-50%) translateY(${-p*36}px) scale(${1-p*.045})`;}
       nameFx.style.opacity=1-p;
       nameFx.style.filter=`blur(${p*10}px)`;
       hero.style.opacity=1-p*.35;
