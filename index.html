@@ -399,6 +399,7 @@ let autoTimer=null,autoDone=false,autoDissolving=false;
 function scheduleAuto(){
   if(autoDone||autoTimer||reduced)return;
   autoTimer=setTimeout(()=>{
+    if(scrollY>innerHeight*.6){autoDone=true;return;}
     autoDone=true;autoDissolving=true;
     const pt=document.querySelector('.portrait'),sm=document.querySelector('.smoke'),nf=document.getElementById('nameFx');
     pt.style.animation='none';pt.style.opacity=1;pt.style.filter='blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))';
@@ -416,9 +417,7 @@ function scheduleAuto(){
     },1700);
   },4300);
 }
-['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{
-  if(autoTimer&&!autoDone){clearTimeout(autoTimer);autoTimer=null;autoDone=true;}
-},{passive:true,once:true}));
+/* auto dissolve always runs like the video; only skipped if user already scrolled far down */
 addEventListener('load',()=>setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');scheduleAuto();},450));
 setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');scheduleAuto();},2200);
 
