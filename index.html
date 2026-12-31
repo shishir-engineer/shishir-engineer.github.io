@@ -159,8 +159,7 @@
     -webkit-mask-image:radial-gradient(64% 84% at 50% 44%,#000 58%,transparent 94%);
     mask-image:radial-gradient(64% 84% at 50% 44%,#000 58%,transparent 94%);
     opacity:0;will-change:opacity,filter,transform}
-  body.ready .portrait{animation:portraitIn 1.3s ease 0s both}
-  body.auto-dissolve .portrait,body.auto-dissolve .smoke,body.auto-dissolve #nameFx{transition:opacity 1.6s ease,filter 1.6s ease,transform 1.6s ease}
+    body.auto-dissolve .portrait,body.auto-dissolve .smoke,body.auto-dissolve #nameFx{transition:opacity 1.6s ease,filter 1.6s ease,transform 1.6s ease}
   @keyframes portraitIn{from{opacity:.25;filter:blur(14px) drop-shadow(0 24px 50px rgba(0,0,0,.65))}
     to{opacity:1;filter:blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))}}
   .smoke{position:absolute;inset:-22% -12%;z-index:5;pointer-events:none;opacity:0;filter:blur(26px);
@@ -170,16 +169,32 @@
       radial-gradient(60% 42% at 50% 82%,rgba(235,232,225,.85),transparent 74%),
       radial-gradient(38% 30% at 52% 30%,rgba(198,196,192,.65),transparent 70%);
     will-change:opacity,transform}
-  body.ready .smoke{animation:smokeClear 1.9s ease 0s both}
-  @keyframes smokeClear{from{opacity:.92;transform:translateY(4%) scale(1.06)}
+    @keyframes smokeClear{from{opacity:.92;transform:translateY(4%) scale(1.06)}
     to{opacity:0;transform:translateY(-3%) scale(1)}}
   body.auto-dissolve .portrait,body.auto-dissolve .smoke,body.auto-dissolve #nameFx{transition:opacity 1.6s ease,filter 1.6s ease,transform 1.6s ease}
-  body.ready .portrait{opacity:1}
-  body.auto-dissolve .portrait{animation:none!important;opacity:0!important;filter:blur(16px)!important;transform:translateX(-50%) translateY(-36px) scale(.955)!important}
+    body.auto-dissolve .portrait{animation:none!important;opacity:0!important;filter:blur(16px)!important;transform:translateX(-50%) translateY(-36px) scale(.955)!important}
   body.auto-dissolve #nameFx{opacity:0!important;filter:blur(12px)!important}
   body.auto-dissolve .smoke{opacity:.95!important;transform:translateY(-2%) scale(1.08)!important;animation:none!important}
   .hero-role{position:relative;z-index:4;margin-top:174px}
   @media(max-width:640px){.portrait{bottom:-104px}.hero-role{margin-top:130px}}
+
+  /* exact video intro: in-frame scene morph, no scroll */
+  body.intro{overflow:hidden}
+  body.intro .kicker,body.intro .hero-role,body.intro .hero-sub,body.intro .hero-meta,body.intro .scroll-hint{opacity:0!important;animation:none!important}
+  body.intro .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+  .portrait{opacity:0}
+  body.ph-portrait .portrait{animation:portraitIn .8s ease both;opacity:1}
+  body.ph-exit .portrait{animation:portraitOut .7s ease both}
+  @keyframes portraitOut{from{opacity:1;filter:blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))}to{opacity:0;filter:blur(16px) drop-shadow(0 24px 50px rgba(0,0,0,.65))}}
+  body.ph-exit #nameFx{opacity:0;filter:blur(12px);transition:opacity .7s ease,filter .7s ease}
+  .smoke{opacity:0}
+  body.ph-smoke .smoke{animation:smokeBurst 1.7s ease both}
+  @keyframes smokeBurst{0%{opacity:0;transform:translateY(6%) scale(1.02)}35%{opacity:.95}100%{opacity:.25;transform:translateY(2%) scale(1)}}
+  body.ph-exit .smoke{animation:none;opacity:.55;transition:opacity .7s ease}
+  body.intro .manifesto{position:fixed;inset:0;z-index:6;opacity:0;pointer-events:none;background:transparent}
+  body.ph-scene .manifesto{transition:opacity .9s ease}
+  body.ph-scene .manifesto{opacity:1}
+  body.ph-scene .manifesto .reveal{opacity:1;transform:none}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .manifesto{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:120px 0}
   .ring{position:absolute;left:50%;top:52%;width:min(760px,92vw);aspect-ratio:1;border-radius:50%;
@@ -212,8 +227,8 @@
   }
 </style>
 </head>
-<body>
-<div id="loader"><span>SHISHIR&nbsp;SHUKLA</span></div>
+<body class="intro">
+<div id="loader"></div>
 <div id="progress"></div>
 <canvas id="stars"></canvas>
 <div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div>
@@ -395,31 +410,24 @@ addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top
 const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
 
 // Loader out
-let autoTimer=null,autoDone=false,autoDissolving=false,dissolveScrolled=false;
-function scheduleAuto(){
-  if(autoDone||autoTimer||reduced)return;
-  autoTimer=setTimeout(()=>{
-    if(scrollY>innerHeight*.6){autoDone=true;return;}
-    autoDone=true;autoDissolving=true;
-    const pt=document.querySelector('.portrait'),sm=document.querySelector('.smoke'),nf=document.getElementById('nameFx');
-    pt.style.animation='none';pt.style.opacity=1;pt.style.filter='blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))';
-    sm.style.animation='none';sm.style.opacity=0;
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      document.body.classList.add('auto-dissolve');
-      pt.style.opacity=0;pt.style.filter='blur(16px) drop-shadow(0 24px 50px rgba(0,0,0,.65))';
-      pt.style.transform='translateX(-50%) translateY(-36px) scale(.955)';
-      if(nf){nf.style.opacity=0;nf.style.filter='blur(12px)';}
-      sm.style.opacity=.95;sm.style.transform='translateY(-2%) scale(1.08)';
-    }));
-    setTimeout(()=>{
-      const m=document.querySelector('.manifesto');
-      if(m&&scrollY<innerHeight*.4)m.scrollIntoView({behavior:'smooth'});
-    },1700);
-  },4300);
+let introDone=false;
+function startIntro(){
+  if(introDone)return;if(reduced){document.body.classList.remove('intro');return;}introDone=true;
+  const b=document.body;b.classList.add('intro');
+  setTimeout(()=>{if(window.__setName)window.__setName('SHISHIR');},900);
+  setTimeout(()=>{b.classList.add('ph-smoke');},1900);
+  setTimeout(()=>{b.classList.add('ph-portrait');},2100);
+  setTimeout(()=>{b.classList.add('ph-exit');},3800);
+  setTimeout(()=>{b.classList.add('ph-scene');},4500);
+  setTimeout(()=>{
+    const m=document.querySelector('.manifesto');
+    b.classList.remove('intro','ph-smoke','ph-portrait','ph-exit','ph-scene');
+    b.classList.add('intro-done');
+    if(m)m.scrollIntoView({behavior:'instant',block:'start'});
+  },5600);
 }
-/* auto dissolve always runs like the video; only skipped if user already scrolled far down */
-addEventListener('load',()=>setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');scheduleAuto();},450));
-setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');scheduleAuto();},2200);
+addEventListener('load',()=>setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');startIntro();},250));
+setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');startIntro();},2200);
 
 // Hero heading: letter-by-letter entrance like the reference video
 document.querySelectorAll('h1').forEach(h=>{
@@ -468,39 +476,15 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
 }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.reveal,h2').forEach(el=>io.observe(el));
 
-// Scroll progress + smoke dissolve (video-matched: portrait + name fade out together under rising smoke)
-const prog=document.getElementById('progress'),nebs=document.querySelectorAll('.nebula'),
-      hero=document.querySelector('.hero'),portrait=document.querySelector('.portrait'),
-      smoke=document.querySelector('.smoke'),nameFx=document.getElementById('nameFx');
-let ticking=false,smokeIntroDone=false;
-smoke.addEventListener('animationend',()=>{smokeIntroDone=true;smoke.style.animation='none';smoke.style.opacity=0;});
+// Scroll progress only (intro transition is in-frame, no scroll)
+const prog=document.getElementById('progress'),nebs=document.querySelectorAll('.nebula');
+let ticking=false;
 addEventListener('scroll',()=>{
   if(ticking)return;ticking=true;
   requestAnimationFrame(()=>{
     const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
-    if(autoDissolving&&y>innerHeight*.5)dissolveScrolled=true;
-    if(y<10&&dissolveScrolled&&document.body.classList.contains('auto-dissolve')){
-      document.body.classList.remove('auto-dissolve');autoDissolving=false;dissolveScrolled=false;
-      portrait.style.opacity=1;portrait.style.filter='blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))';
-      portrait.style.transform='translateX(-50%)';
-      smoke.style.opacity=0;if(nameFx){nameFx.style.opacity=1;nameFx.style.filter='none';}
-    }
     prog.style.width=(max>0?y/max*100:0)+'%';
-    if(!reduced){
-      nebs.forEach((n,i)=>n.style.transform=`translateY(${y*(0.06+i*0.045)}px)`);
-      const p=Math.min(y/(innerHeight*.72),1);
-      if(smokeIntroDone&&!autoDissolving){
-        smoke.style.opacity=p*.95;
-        smoke.style.transform=`translateY(${(1-p)*6-2}%) scale(${1+p*.08})`;
-      }
-      if(!autoDissolving){portrait.style.animation='none';
-      portrait.style.opacity=1-p;
-      portrait.style.filter=`blur(${p*14}px) drop-shadow(0 24px 50px rgba(0,0,0,.65))`;
-      portrait.style.transform=`translateX(-50%) translateY(${-p*36}px) scale(${1-p*.045})`;}
-      nameFx.style.opacity=1-p;
-      nameFx.style.filter=`blur(${p*10}px)`;
-      hero.style.opacity=1-p*.35;
-    }
+    if(!reduced)nebs.forEach((n,i)=>n.style.transform=`translateY(${y*(0.06+i*0.045)}px)`);
     ticking=false;
   });
 },{passive:true});
@@ -529,7 +513,8 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
 // Particle name — stars coalesce into SHISHIR (frame-matched hero)
 (function(){
   const c=document.getElementById('nameFx');if(!c)return;
-  const g=c.getContext('2d');let pts=[],mouse={x:-999,y:-999};
+  const g=c.getContext('2d');let pts=[],mouse={x:-999,y:-999},word='PORTFOLIO',morphT=performance.now();
+  window.__setName=w=>{word=w;morphT=performance.now();build();};
   function build(){
     const r=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
     c.width=r.width*dpr;c.height=r.height*dpr;g.setTransform(dpr,0,0,dpr,0,0);
@@ -537,10 +522,10 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
     const o=off.getContext('2d');
     let fs=Math.min(r.width/4.4,r.height*0.92);
     o.font=`800 ${fs}px Syne, sans-serif`;
-    const tw=o.measureText('SHISHIR').width;
+    const tw=o.measureText(word).width;
     if(tw>r.width*0.96){fs*=r.width*0.96/tw;o.font=`800 ${fs}px Syne, sans-serif`;}
     o.textAlign='center';o.textBaseline='middle';
-    o.fillText('SHISHIR',r.width/2,r.height/2);
+    o.fillText(word,r.width/2,r.height/2);
     const data=o.getImageData(0,0,r.width,r.height).data,gap=r.width<640?4:5;
     const old=pts;pts=[];let idx=0;
     for(let y=0;y<r.height;y+=gap)for(let x=0;x<r.width;x+=gap){
@@ -559,9 +544,9 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
   const t0=performance.now();
   (function tick(t){
     const r=c.getBoundingClientRect();g.clearRect(0,0,r.width,r.height);
-    const el=(performance.now()-t0)/1000;
+    const el=(performance.now()-morphT)/1000;
     for(const p of pts){
-      const k=Math.min(Math.max((el-p.d)/1.5,0),1),e=1-Math.pow(1-k,3);
+      const k=Math.min(Math.max((el-p.d*.4)/.75,0),1),e=1-Math.pow(1-k,3);
       if(k<1){p.x=p.sx+(p.tx-p.sx)*e;p.y=p.sy+(p.ty-p.sy)*e;p.vx=0;p.vy=0;}
       const dx=p.tx-p.x,dy=p.ty-p.y;
       p.vx+=dx*.035;p.vy+=dy*.035;
