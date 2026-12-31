@@ -464,7 +464,10 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
     c.width=r.width*dpr;c.height=r.height*dpr;g.setTransform(dpr,0,0,dpr,0,0);
     const off=document.createElement('canvas');off.width=r.width;off.height=r.height;
     const o=off.getContext('2d');
-    o.font=`800 ${Math.min(r.width/4.4,r.height*0.92)}px Syne, sans-serif`;
+    let fs=Math.min(r.width/4.4,r.height*0.92);
+    o.font=`800 ${fs}px Syne, sans-serif`;
+    const tw=o.measureText('SHISHIR').width;
+    if(tw>r.width*0.96){fs*=r.width*0.96/tw;o.font=`800 ${fs}px Syne, sans-serif`;}
     o.textAlign='center';o.textBaseline='middle';
     o.fillText('SHISHIR',r.width/2,r.height/2);
     const data=o.getImageData(0,0,r.width,r.height).data,gap=r.width<640?4:5;
