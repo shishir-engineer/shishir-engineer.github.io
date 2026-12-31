@@ -154,7 +154,7 @@
     background:radial-gradient(60% 100% at 50% 110%,rgba(243,234,217,.22),transparent 70%);filter:blur(6px)}
   #nameFx{position:relative;z-index:1;width:100%;height:clamp(150px,26vw,300px);display:block}
   .hero-name{position:relative}
-  .portrait{position:absolute;left:50%;bottom:-190px;transform:translateX(-50%);height:clamp(340px,58vh,560px);
+  .portrait{position:absolute;left:50%;bottom:-142px;transform:translateX(-50%);height:clamp(260px,38vw,440px);
     width:auto;z-index:4;pointer-events:none;filter:drop-shadow(0 24px 50px rgba(0,0,0,.65));
     -webkit-mask-image:radial-gradient(58% 80% at 50% 42%,#000 52%,transparent 90%);
     mask-image:radial-gradient(58% 80% at 50% 42%,#000 52%,transparent 90%);
@@ -182,7 +182,7 @@
   body.intro{overflow:hidden}
   body.intro .kicker,body.intro .hero-role,body.intro .hero-sub,body.intro .hero-meta,body.intro .scroll-hint{opacity:0!important;animation:none!important}
   body.intro .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-  .portrait{opacity:0}
+  .portrait{opacity:1}
   body.ph-portrait .portrait{animation:portraitIn .65s ease both;opacity:1}
   body.ph-exit .portrait{animation:portraitOut .6s ease both}
   @keyframes portraitOut{from{opacity:1;filter:blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))}to{opacity:0;filter:blur(16px) drop-shadow(0 24px 50px rgba(0,0,0,.65))}}
@@ -228,7 +228,7 @@
   }
 </style>
 </head>
-<body class="intro">
+<body>
 <div id="loader"></div>
 <div id="progress"></div>
 <canvas id="stars"></canvas>
@@ -413,7 +413,7 @@ const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
 // Loader out
 let introDone=false;
 function startIntro(){
-  if(introDone)return;if(reduced){document.body.classList.remove('intro');return;}introDone=true;
+  return;if(introDone)return;if(reduced){document.body.classList.remove('intro');return;}introDone=true;
   const b=document.body;b.classList.add('intro');
   setTimeout(()=>{if(window.__setName)window.__setName('SHISHIR');},900);
   setTimeout(()=>{b.classList.add('ph-smoke');if(window.__scatter)window.__scatter(false);},1250);
@@ -514,7 +514,7 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
 // Particle name — stars coalesce into SHISHIR (frame-matched hero)
 (function(){
   const c=document.getElementById('nameFx');if(!c)return;
-  const g=c.getContext('2d');let pts=[],mouse={x:-999,y:-999},word='PORTFOLIO',morphT=performance.now();
+  const g=c.getContext('2d');let pts=[],mouse={x:-999,y:-999},word='SHISHIR',morphT=performance.now();
   window.__setName=w=>{word=w;morphT=performance.now();build();};
   let scattering=false;window.__scatter=v=>{scattering=v;};
   function build(){
