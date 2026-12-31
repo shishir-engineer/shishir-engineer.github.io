@@ -175,7 +175,7 @@
     body.auto-dissolve .portrait{animation:none!important;opacity:0!important;filter:blur(16px)!important;transform:translateX(-50%) translateY(-36px) scale(.955)!important}
   body.auto-dissolve #nameFx{opacity:0!important;filter:blur(12px)!important}
   body.auto-dissolve .smoke{opacity:.95!important;transform:translateY(-2%) scale(1.08)!important;animation:none!important}
-  .hero-role{position:relative;z-index:4;margin-top:174px}
+  .hero-role{position:relative;z-index:4;margin-top:36px}
   @media(max-width:640px){.portrait{bottom:-104px}.hero-role{margin-top:130px}}
 
   /* exact video intro: in-frame scene morph, no scroll */
@@ -196,6 +196,12 @@
   body.ph-scene .manifesto{transition:opacity .9s ease}
   body.ph-scene .manifesto{opacity:1}
   body.ph-scene .manifesto .reveal{opacity:1;transform:none}
+
+  /* name full visible, photo beside it */
+  .hero-name{display:flex;align-items:center;gap:2vw}
+  #nameFx{flex:0 0 62%;width:62%;height:clamp(180px,24vw,300px)}
+  .portrait{position:relative;left:auto;bottom:auto;transform:none;flex:0 0 auto;height:clamp(300px,34vw,460px)}
+  @media(max-width:760px){.hero-name{flex-direction:column}.portrait{height:320px}}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .manifesto{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:120px 0}
   .ring{position:absolute;left:50%;top:52%;width:min(760px,92vw);aspect-ratio:1;border-radius:50%;
@@ -518,7 +524,7 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
   window.__setName=w=>{word=w;morphT=performance.now();build();};
   let scattering=false;window.__scatter=v=>{scattering=v;};
   function build(){
-    const r=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+    const rr=c.getBoundingClientRect(),r={width:Math.round(rr.width),height:Math.round(rr.height)},dpr=Math.min(devicePixelRatio||1,2);
     c.width=r.width*dpr;c.height=r.height*dpr;g.setTransform(dpr,0,0,dpr,0,0);
     const off=document.createElement('canvas');off.width=r.width;off.height=r.height;
     const o=off.getContext('2d');
