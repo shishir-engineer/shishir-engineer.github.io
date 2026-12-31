@@ -158,7 +158,7 @@
     width:auto;z-index:3;pointer-events:none;filter:drop-shadow(0 24px 50px rgba(0,0,0,.65));
     -webkit-mask-image:radial-gradient(78% 88% at 50% 42%,#000 62%,transparent 98%);
     mask-image:radial-gradient(78% 88% at 50% 42%,#000 62%,transparent 98%);
-    animation:portraitIn 1.8s ease .45s both;will-change:opacity,filter,transform}
+    animation:portraitIn 1.8s ease 1.05s both;will-change:opacity,filter,transform}
   @keyframes portraitIn{from{opacity:0;filter:blur(18px) drop-shadow(0 24px 50px rgba(0,0,0,.65))}
     to{opacity:1;filter:blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))}}
   .smoke{position:absolute;inset:-22% -12%;z-index:5;pointer-events:none;opacity:0;filter:blur(26px);
@@ -167,7 +167,7 @@
       radial-gradient(52% 38% at 72% 48%,rgba(205,203,198,.5),transparent 72%),
       radial-gradient(60% 42% at 50% 82%,rgba(230,227,220,.6),transparent 74%),
       radial-gradient(38% 30% at 52% 30%,rgba(190,188,184,.42),transparent 70%);
-    animation:smokeClear 2.4s ease .25s both;will-change:opacity,transform}
+    animation:smokeClear 2.4s ease .95s both;will-change:opacity,transform}
   @keyframes smokeClear{from{opacity:.92;transform:translateY(4%) scale(1.06)}
     to{opacity:0;transform:translateY(-3%) scale(1)}}
   .hero-role{position:relative;z-index:4;margin-top:174px}
@@ -504,11 +504,12 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
     o.textAlign='center';o.textBaseline='middle';
     o.fillText('SHISHIR',r.width/2,r.height/2);
     const data=o.getImageData(0,0,r.width,r.height).data,gap=r.width<640?4:5;
-    pts=[];
+    const old=pts;pts=[];let idx=0;
     for(let y=0;y<r.height;y+=gap)for(let x=0;x<r.width;x+=gap){
       if(data[(y*r.width+x)*4+3]>128){
-        pts.push({tx:x,ty:y,x:Math.random()*r.width,y:Math.random()*r.height,
-          vx:0,vy:0,r:Math.random()*1.5+.6,tw:Math.random()*6.28});
+        const o=old[idx++];
+        pts.push({tx:x,ty:y,x:o?o.x:Math.random()*r.width,y:o?o.y:Math.random()*r.height,
+          vx:o?o.vx:0,vy:o?o.vy:0,r:Math.random()*1.5+.6,tw:Math.random()*6.28});
       }
     }
   }
@@ -520,7 +521,7 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
     const r=c.getBoundingClientRect();g.clearRect(0,0,r.width,r.height);
     for(const p of pts){
       const dx=p.tx-p.x,dy=p.ty-p.y;
-      p.vx+=dx*.012;p.vy+=dy*.012;
+      p.vx+=dx*.02;p.vy+=dy*.02;
       const mdx=p.x-mouse.x,mdy=p.y-mouse.y,md=mdx*mdx+mdy*mdy;
       if(md<5200){p.vx+=mdx/Math.sqrt(md+1)*1.6;p.vy+=mdy/Math.sqrt(md+1)*1.6;}
       p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;
