@@ -153,6 +153,16 @@
   .fog::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;
     background:radial-gradient(60% 100% at 50% 110%,rgba(243,234,217,.22),transparent 70%);filter:blur(6px)}
   #nameFx{width:100%;height:clamp(150px,26vw,300px);display:block}
+  .hero-name{position:relative}
+  .portrait{position:absolute;left:50%;bottom:-118px;transform:translateX(-50%);height:clamp(230px,34vw,390px);
+    width:auto;z-index:3;pointer-events:none;filter:drop-shadow(0 24px 50px rgba(0,0,0,.65));
+    -webkit-mask-image:radial-gradient(78% 88% at 50% 42%,#000 62%,transparent 98%);
+    mask-image:radial-gradient(78% 88% at 50% 42%,#000 62%,transparent 98%);
+    animation:portraitIn 1.4s cubic-bezier(.22,1,.36,1) .55s both}
+  @keyframes portraitIn{from{opacity:0;transform:translateX(-50%) translateY(56px) scale(.96)}
+    to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+  .hero-role{position:relative;z-index:4;margin-top:150px}
+  @media(max-width:640px){.portrait{bottom:-86px}.hero-role{margin-top:112px}}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .manifesto{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:120px 0}
   .ring{position:absolute;left:50%;top:52%;width:min(760px,92vw);aspect-ratio:1;border-radius:50%;
@@ -181,7 +191,7 @@
     .reveal{opacity:1;transform:none;transition:none}
     .marquee-track{animation:none} html{scroll-behavior:auto}
     .hero .kicker,.hero-role,.hero-sub,.hero-meta,.scroll-hint,h1 .ch{opacity:1;animation:none;transform:none;filter:none}
-    h2 .word i{transform:none} #loader{display:none}
+    h2 .word i{transform:none} #loader{display:none} .portrait{animation:none}
   }
 </style>
 </head>
@@ -207,7 +217,10 @@
   <div class="wrap hero">
     <div class="kicker">Portfolio / 2026 — Uttar Pradesh, India</div>
     <h1 class="sr-only">Shishir Shukla</h1>
-    <canvas id="nameFx" aria-label="SHISHIR written in stars"></canvas>
+    <div class="hero-name">
+      <canvas id="nameFx" aria-label="SHISHIR written in stars"></canvas>
+      <img class="portrait" src="portrait.webp" alt="Shishir Shukla portrait" width="800" height="1000">
+    </div>
     <p class="hero-role">B.Tech CSE (AI) Undergraduate | Python Developer &amp; AI Workflow Specialist</p>
     <p class="hero-sub">I don't build portfolios people read. I build systems people explore — practical software and AI-assisted workflows that actually ship.</p>
     <div class="hero-meta">
