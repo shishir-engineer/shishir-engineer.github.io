@@ -152,17 +152,17 @@
     box-shadow:0 0 24px 3px rgba(243,234,217,.35)}
   .fog::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;
     background:radial-gradient(60% 100% at 50% 110%,rgba(243,234,217,.22),transparent 70%);filter:blur(6px)}
-  #nameFx{width:100%;height:clamp(150px,26vw,300px);display:block}
+  #nameFx{position:relative;z-index:1;width:100%;height:clamp(150px,26vw,300px);display:block}
   .hero-name{position:relative}
-  .portrait{position:absolute;left:50%;bottom:-142px;transform:translateX(-50%);height:clamp(260px,38vw,440px);
-    width:auto;z-index:3;pointer-events:none;filter:drop-shadow(0 24px 50px rgba(0,0,0,.65));
-    -webkit-mask-image:radial-gradient(64% 84% at 50% 44%,#000 58%,transparent 94%);
-    mask-image:radial-gradient(64% 84% at 50% 44%,#000 58%,transparent 94%);
+  .portrait{position:absolute;left:50%;bottom:-190px;transform:translateX(-50%);height:clamp(340px,58vh,560px);
+    width:auto;z-index:4;pointer-events:none;filter:drop-shadow(0 24px 50px rgba(0,0,0,.65));
+    -webkit-mask-image:radial-gradient(58% 80% at 50% 42%,#000 52%,transparent 90%);
+    mask-image:radial-gradient(58% 80% at 50% 42%,#000 52%,transparent 90%);
     opacity:0;will-change:opacity,filter,transform}
     body.auto-dissolve .portrait,body.auto-dissolve .smoke,body.auto-dissolve #nameFx{transition:opacity 1.6s ease,filter 1.6s ease,transform 1.6s ease}
   @keyframes portraitIn{from{opacity:.25;filter:blur(14px) drop-shadow(0 24px 50px rgba(0,0,0,.65))}
     to{opacity:1;filter:blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))}}
-  .smoke{position:absolute;inset:-22% -12%;z-index:5;pointer-events:none;opacity:0;filter:blur(26px);
+  .smoke{position:absolute;left:-12%;right:-12%;top:38%;bottom:-30%;z-index:2;pointer-events:none;opacity:0;filter:blur(26px);
     background:
       radial-gradient(46% 34% at 28% 62%,rgba(225,223,217,.8),transparent 70%),
       radial-gradient(52% 38% at 72% 48%,rgba(210,208,203,.75),transparent 72%),
@@ -183,14 +183,15 @@
   body.intro .kicker,body.intro .hero-role,body.intro .hero-sub,body.intro .hero-meta,body.intro .scroll-hint{opacity:0!important;animation:none!important}
   body.intro .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
   .portrait{opacity:0}
-  body.ph-portrait .portrait{animation:portraitIn .8s ease both;opacity:1}
-  body.ph-exit .portrait{animation:portraitOut .7s ease both}
+  body.ph-portrait .portrait{animation:portraitIn .65s ease both;opacity:1}
+  body.ph-exit .portrait{animation:portraitOut .6s ease both}
   @keyframes portraitOut{from{opacity:1;filter:blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))}to{opacity:0;filter:blur(16px) drop-shadow(0 24px 50px rgba(0,0,0,.65))}}
   body.ph-exit #nameFx{opacity:0;filter:blur(12px);transition:opacity .7s ease,filter .7s ease}
   .smoke{opacity:0}
-  body.ph-smoke .smoke{animation:smokeBurst 1.7s ease both}
-  @keyframes smokeBurst{0%{opacity:0;transform:translateY(6%) scale(1.02)}35%{opacity:.95}100%{opacity:.25;transform:translateY(2%) scale(1)}}
-  body.ph-exit .smoke{animation:none;opacity:.55;transition:opacity .7s ease}
+  body.ph-smoke .smoke{animation:smokeBurst 1.25s ease both,smokeDrift 2.6s ease-in-out infinite alternate}
+  @keyframes smokeBurst{0%{opacity:0}30%{opacity:1}100%{opacity:.45}}
+  @keyframes smokeDrift{from{transform:translate(-4%,4%) scale(1.08)}to{transform:translate(4%,-2%) scale(1.14)}}
+  body.ph-exit .smoke{animation:smokeDrift 2.6s ease-in-out infinite alternate;opacity:.95;transition:opacity .6s ease}
   body.intro .manifesto{position:fixed;inset:0;z-index:6;opacity:0;pointer-events:none;background:transparent}
   body.ph-scene .manifesto{transition:opacity .9s ease}
   body.ph-scene .manifesto{opacity:1}
@@ -415,19 +416,19 @@ function startIntro(){
   if(introDone)return;if(reduced){document.body.classList.remove('intro');return;}introDone=true;
   const b=document.body;b.classList.add('intro');
   setTimeout(()=>{if(window.__setName)window.__setName('SHISHIR');},900);
-  setTimeout(()=>{b.classList.add('ph-smoke');},1900);
-  setTimeout(()=>{b.classList.add('ph-portrait');},2100);
-  setTimeout(()=>{b.classList.add('ph-exit');},3800);
-  setTimeout(()=>{b.classList.add('ph-scene');},4500);
+  setTimeout(()=>{b.classList.add('ph-smoke');if(window.__scatter)window.__scatter(false);},1250);
+  setTimeout(()=>{b.classList.add('ph-portrait');},1400);
+  setTimeout(()=>{b.classList.add('ph-exit');if(window.__scatter)window.__scatter(true);},2400);
+  setTimeout(()=>{b.classList.add('ph-scene');},3000);
   setTimeout(()=>{
     const m=document.querySelector('.manifesto');
     b.classList.remove('intro','ph-smoke','ph-portrait','ph-exit','ph-scene');
     b.classList.add('intro-done');
     if(m)m.scrollIntoView({behavior:'instant',block:'start'});
-  },5600);
+  },3900);
 }
-addEventListener('load',()=>setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');startIntro();},250));
-setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');startIntro();},2200);
+setTimeout(()=>{document.getElementById('loader').classList.add('done');document.body.classList.add('ready');startIntro();},60);
+
 
 // Hero heading: letter-by-letter entrance like the reference video
 document.querySelectorAll('h1').forEach(h=>{
@@ -515,6 +516,7 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
   const c=document.getElementById('nameFx');if(!c)return;
   const g=c.getContext('2d');let pts=[],mouse={x:-999,y:-999},word='PORTFOLIO',morphT=performance.now();
   window.__setName=w=>{word=w;morphT=performance.now();build();};
+  let scattering=false;window.__scatter=v=>{scattering=v;};
   function build(){
     const r=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
     c.width=r.width*dpr;c.height=r.height*dpr;g.setTransform(dpr,0,0,dpr,0,0);
@@ -531,7 +533,7 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
     for(let y=0;y<r.height;y+=gap)for(let x=0;x<r.width;x+=gap){
       if(data[(y*r.width+x)*4+3]>128){
         const o=old[idx++];
-        const sx=o?o.x:x+(Math.random()-.5)*r.width*.55,sy=o?o.y:y+(Math.random()-.5)*r.height*1.6;
+        const sx=o?o.x:x,sy=o?o.y:y;
         pts.push({tx:x,ty:y,sx,sy,x:sx,y:sy,
           vx:0,vy:0,r:Math.random()*1.5+.6,tw:Math.random()*6.28,d:Math.random()*.35});
       }
@@ -548,7 +550,7 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
     for(const p of pts){
       const k=Math.min(Math.max((el-p.d*.4)/.75,0),1),e=1-Math.pow(1-k,3);
       if(k<1){p.x=p.sx+(p.tx-p.sx)*e;p.y=p.sy+(p.ty-p.sy)*e;p.vx=0;p.vy=0;}
-      const dx=p.tx-p.x,dy=p.ty-p.y;
+      const dx=(scattering?p.tx+(p.tx-c.width/4)*.9:p.tx)-p.x,dy=(scattering?p.ty-90:p.ty)-p.y;
       p.vx+=dx*.035;p.vy+=dy*.035;
       const mdx=p.x-mouse.x,mdy=p.y-mouse.y,md=mdx*mdx+mdy*mdy;
       if(md<5200){p.vx+=mdx/Math.sqrt(md+1)*1.6;p.vy+=mdy/Math.sqrt(md+1)*1.6;}
