@@ -7,12 +7,12 @@
 <meta name="description" content="Shishir Shukla — B.Tech CSE (AI) undergraduate, Python developer and AI workflow specialist. Building practical software solutions and AI-assisted workflows.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#03040a; --ink:#eef0ff; --muted:#9aa3c7; --dim:#5d6690;
-    --violet:#8b7cff; --cyan:#6ee7ff; --pink:#ff8fd8;
-    --line:rgba(154,163,199,.18); --card:rgba(13,16,38,.55);
+    --bg:#050505; --ink:#f3ead9; --muted:#b8b0a0; --dim:#7a7466;
+    --violet:#a78bfa; --cyan:#e8dcc0; --pink:#d8c9a3;
+    --line:rgba(243,234,217,.16); --card:rgba(20,19,17,.55);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -144,6 +144,39 @@
   .card:hover::after{opacity:1}
   .nebula{will-change:transform}
   .mail-btn{will-change:transform}
+  /* frame-matched scenes */
+  .fog{position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:0;pointer-events:none;
+    background:linear-gradient(to top,rgba(220,214,200,.20),rgba(220,214,200,.06) 45%,transparent 75%)}
+  .fog::before{content:"";position:absolute;left:0;right:0;top:38%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(243,234,217,.75),transparent);
+    box-shadow:0 0 24px 3px rgba(243,234,217,.35)}
+  .fog::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;
+    background:radial-gradient(60% 100% at 50% 110%,rgba(243,234,217,.22),transparent 70%);filter:blur(6px)}
+  #nameFx{width:100%;height:clamp(150px,26vw,300px);display:block}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .manifesto{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:120px 0}
+  .ring{position:absolute;left:50%;top:52%;width:min(760px,92vw);aspect-ratio:1;border-radius:50%;
+    transform:translate(-50%,-50%);border:1px solid rgba(243,234,217,.35);
+    box-shadow:0 0 60px rgba(243,234,217,.14),inset 0 0 60px rgba(243,234,217,.07);
+    -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 78%);mask-image:linear-gradient(to bottom,#000 55%,transparent 78%)}
+  .manifesto p.big{position:relative;font-size:clamp(1.7rem,4.6vw,3.4rem);line-height:1.28;font-weight:300;max-width:920px}
+  .manifesto em{font-family:'Playfair Display',serif;font-style:italic;font-weight:600}
+  .stats{display:flex;gap:clamp(28px,7vw,90px);margin-top:64px;position:relative;flex-wrap:wrap;justify-content:center}
+  .stat .v{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3.2rem)}
+  .stat .k{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;margin-top:6px}
+  .num{position:relative;overflow:hidden}
+  .num::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--h,55%);
+    background:linear-gradient(to top,rgba(243,234,217,.20),transparent);transform:scaleY(0);transform-origin:bottom;
+    transition:transform 1.4s cubic-bezier(.22,1,.36,1) .2s}
+  .num.in::before{transform:scaleY(1)}
+  .timeline{position:relative;border-left:none;padding:70px 8%;border:1px solid rgba(243,234,217,.28);border-radius:6px;
+    box-shadow:0 0 0 26px rgba(5,5,5,.25),0 0 0 27px rgba(243,234,217,.16),0 0 0 58px rgba(5,5,5,.18),0 0 0 59px rgba(243,234,217,.09),0 0 90px rgba(243,234,217,.10) inset}
+  .t-item::before{left:-8.5%;background:var(--ink)}
+  .cards .card:nth-child(1){transform:rotateY(-6deg) rotateX(2deg)}
+  .cards .card:nth-child(2){transform:translateY(26px)}
+  .cards .card:nth-child(3){transform:rotateY(6deg) rotateX(2deg)}
+  .cards .card:hover{transform:translateY(-8px) rotateY(0)}
+  @media(max-width:760px){.cards .card{transform:none}.timeline{padding:50px 26px}.t-item::before{left:-33px}}
   @media(prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
     .marquee-track{animation:none} html{scroll-behavior:auto}
@@ -157,6 +190,7 @@
 <div id="progress"></div>
 <canvas id="stars"></canvas>
 <div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div>
+<div class="fog"></div>
 <div id="glow"></div>
 
 <header>
@@ -172,7 +206,8 @@
 <main id="top">
   <div class="wrap hero">
     <div class="kicker">Portfolio / 2026 — Uttar Pradesh, India</div>
-    <h1>Shishir<br><span class="grad">Shukla</span></h1>
+    <h1 class="sr-only">Shishir Shukla</h1>
+    <canvas id="nameFx" aria-label="SHISHIR written in stars"></canvas>
     <p class="hero-role">B.Tech CSE (AI) Undergraduate | Python Developer &amp; AI Workflow Specialist</p>
     <p class="hero-sub">I don't build portfolios people read. I build systems people explore — practical software and AI-assisted workflows that actually ship.</p>
     <div class="hero-meta">
@@ -182,6 +217,18 @@
     </div>
     <div class="scroll-hint">Scroll to explore the universe</div>
   </div>
+
+  <section class="manifesto">
+    <div class="ring"></div>
+    <div class="wrap">
+      <p class="big reveal">I build <em>practical software</em> and AI workflows that read the <em>fine print</em> — clean systems, calm interfaces, real leverage.</p>
+      <div class="stats reveal">
+        <div class="stat"><div class="v" data-count="7.9" data-dec="1">0</div><div class="k">CGPA · 1st year</div></div>
+        <div class="stat"><div class="v" data-count="3">0</div><div class="k">AI platforms, daily</div></div>
+        <div class="stat"><div class="v" data-count="2">0</div><div class="k">Year · B.Tech CSE (AI)</div></div>
+      </div>
+    </div>
+  </section>
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="mq">
@@ -236,10 +283,10 @@
       <div style="height:70px"></div>
       <div class="sec-head reveal"><span class="sec-num">03</span><h2>By the Numbers</h2></div>
       <div class="numbers">
-        <div class="num reveal"><div class="big">7.9</div><div class="lbl">CGPA in 1st year, B.Tech CSE (AI)</div></div>
-        <div class="num reveal"><div class="big">2nd</div><div class="lbl">Year of B.Tech CSE (AI), SITM Lucknow</div></div>
-        <div class="num reveal"><div class="big">3</div><div class="lbl">AI platforms used hands-on, every day</div></div>
-        <div class="num reveal"><div class="big">24×7</div><div class="lbl">Reachable at engineer@shishirshukla.cv</div></div>
+        <div class="num reveal" style="--h:82%"><div class="big">7.9</div><div class="lbl">CGPA in 1st year, B.Tech CSE (AI)</div></div>
+        <div class="num reveal" style="--h:58%"><div class="big">2nd</div><div class="lbl">Year of B.Tech CSE (AI), SITM Lucknow</div></div>
+        <div class="num reveal" style="--h:66%"><div class="big">3</div><div class="lbl">AI platforms used hands-on, every day</div></div>
+        <div class="num reveal" style="--h:44%"><div class="big">24×7</div><div class="lbl">Reachable at engineer@shishirshukla.cv</div></div>
       </div>
     </div>
   </section>
@@ -408,6 +455,61 @@ if(matchMedia('(pointer:fine)').matches&&!reduced){
     btn.addEventListener('pointerleave',()=>btn.style.transform='');
   }
 }
+// Particle name — stars coalesce into SHISHIR (frame-matched hero)
+(function(){
+  const c=document.getElementById('nameFx');if(!c)return;
+  const g=c.getContext('2d');let pts=[],mouse={x:-999,y:-999};
+  function build(){
+    const r=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+    c.width=r.width*dpr;c.height=r.height*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+    const off=document.createElement('canvas');off.width=r.width;off.height=r.height;
+    const o=off.getContext('2d');
+    o.font=`800 ${Math.min(r.width/4.4,r.height*0.92)}px Syne, sans-serif`;
+    o.textAlign='center';o.textBaseline='middle';
+    o.fillText('SHISHIR',r.width/2,r.height/2);
+    const data=o.getImageData(0,0,r.width,r.height).data,gap=r.width<640?4:5;
+    pts=[];
+    for(let y=0;y<r.height;y+=gap)for(let x=0;x<r.width;x+=gap){
+      if(data[(y*r.width+x)*4+3]>128){
+        pts.push({tx:x,ty:y,x:Math.random()*r.width,y:Math.random()*r.height,
+          vx:0,vy:0,r:Math.random()*1.5+.6,tw:Math.random()*6.28});
+      }
+    }
+  }
+  build();addEventListener('resize',build);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+  c.addEventListener('pointerleave',()=>{mouse.x=-999;mouse.y=-999;});
+  (function tick(t){
+    const r=c.getBoundingClientRect();g.clearRect(0,0,r.width,r.height);
+    for(const p of pts){
+      const dx=p.tx-p.x,dy=p.ty-p.y;
+      p.vx+=dx*.012;p.vy+=dy*.012;
+      const mdx=p.x-mouse.x,mdy=p.y-mouse.y,md=mdx*mdx+mdy*mdy;
+      if(md<5200){p.vx+=mdx/Math.sqrt(md+1)*1.6;p.vy+=mdy/Math.sqrt(md+1)*1.6;}
+      p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;
+      g.globalAlpha=.55+.45*Math.abs(Math.sin(t/700+p.tw));
+      g.fillStyle='#f3ead9';g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill();
+    }
+    g.globalAlpha=1;
+    if(!reduced)requestAnimationFrame(tick);
+    else{for(const p of pts){g.fillStyle='#f3ead9';g.beginPath();g.arc(p.tx,p.ty,p.r,0,7);g.fill();}}
+  })(0);
+})();
+
+// Count-up stats when the manifesto scene enters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(el=>{
+    const end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),t0=performance.now();
+    (function step(t){
+      const k=Math.min((t-t0)/1600,1),ease=1-Math.pow(1-k,3);
+      el.textContent=(end*ease).toFixed(dec);
+      if(k<1)requestAnimationFrame(step);
+    })(t0);
+  });
+}),{threshold:.35});
+document.querySelectorAll('.stats').forEach(el=>cio.observe(el));
 </script>
 </body>
 </html>
