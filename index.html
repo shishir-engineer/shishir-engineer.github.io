@@ -395,7 +395,7 @@ addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top
 const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
 
 // Loader out
-let autoTimer=null,autoDone=false,autoDissolving=false;
+let autoTimer=null,autoDone=false,autoDissolving=false,dissolveScrolled=false;
 function scheduleAuto(){
   if(autoDone||autoTimer||reduced)return;
   autoTimer=setTimeout(()=>{
@@ -478,8 +478,9 @@ addEventListener('scroll',()=>{
   if(ticking)return;ticking=true;
   requestAnimationFrame(()=>{
     const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
-    if(y<10&&document.body.classList.contains('auto-dissolve')){
-      document.body.classList.remove('auto-dissolve');autoDissolving=false;
+    if(autoDissolving&&y>innerHeight*.5)dissolveScrolled=true;
+    if(y<10&&dissolveScrolled&&document.body.classList.contains('auto-dissolve')){
+      document.body.classList.remove('auto-dissolve');autoDissolving=false;dissolveScrolled=false;
       portrait.style.opacity=1;portrait.style.filter='blur(0) drop-shadow(0 24px 50px rgba(0,0,0,.65))';
       portrait.style.transform='translateX(-50%)';
       smoke.style.opacity=0;if(nameFx){nameFx.style.opacity=1;nameFx.style.filter='none';}
